@@ -19,11 +19,15 @@ def ornament(base, seed):
         cx, cy = W * 0.5, H * 0.45
     layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     dendrites(ImageDraw.Draw(layer), cx, cy, 240)
-    mask = Image.new("L", (W, H), 0)
-    ImageDraw.Draw(mask).ellipse([cx-280, cy-220, cx+280, cy+220], fill=255)
-    mask = mask.filter(ImageFilter.GaussianBlur(18))
+    # crown, not blanket: filigree lives in the dark ring AROUND the sigil
+    outer = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(outer).ellipse([cx-360, cy-300, cx+360, cy+300], fill=255)
+    inner = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(inner).ellipse([cx-165, cy-125, cx+165, cy+125], fill=255)
+    mask = Image.fromarray(np.clip(np.array(outer, int) - np.array(inner, int), 0, 255).astype(np.uint8))
+    mask = mask.filter(ImageFilter.GaussianBlur(14))
     la = np.array(layer).astype(float)
-    la[:, :, 3] *= np.array(mask) / 255.0 * 0.82
+    la[:, :, 3] *= np.array(mask) / 255.0 * 0.9
     layer = Image.fromarray(la.astype(np.uint8))
     out = Image.alpha_composite(img.convert("RGBA"), layer).convert("RGB")
     tmp = base.replace("-raw-", "-ornamented-")
