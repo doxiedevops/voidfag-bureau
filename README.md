@@ -15,6 +15,7 @@ one scripture, many hands. the hands never edit the canon.
 4. the brain reads engagement every sunday, critiques like a blunt editor,
    edits `CANON.md`, and pushes the revision
 5. repeat. the loop must close.
+6. commit before compute. the sandbox is mortal; the repo is not. scripts enter the repo before they run; renders commit the day they land.
 
 ## rules for the hands
 - never edit `CANON.md`, `PRESS.md`, or a closed order. the canon is the brain's.
