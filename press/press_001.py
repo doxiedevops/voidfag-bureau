@@ -51,7 +51,7 @@ def run(raw, seed, out_png):
     )
     img = Image.open(out_png).convert("RGB")
     d = ImageDraw.Draw(img)
-    phys = f"DREAMSHAPER-8-LCM · 8 STEPS · CFG 1.5 · SEED {seed} · RAW 512×640 · PRESSED 1200×1500 · FP16 ON CPU"
+    phys = f"DREAMSHAPER-8-LCM · 8 STEPS · CFG 1.0 · SEED {seed} · RAW 512×640 · PRESSED 1200×1500 · FP16 ON CPU"
     d.text((60, H-96), phys, font=imprint.mono(11), fill=(150, 146, 138))
     img.save(out_png)
     print("pressed + physics:", out_png, "| centroid", (cx, cy))
